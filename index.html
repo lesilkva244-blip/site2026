@@ -1,0 +1,1229 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#2563eb">
+    
+    <title>ALEC UNLOCK - Loja de Produtos Digitais</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <header class="header">
+        <div class="header__top-bar">
+            <div class="header__container-top">
+                <span>Bem-vindo! 👋 Frete grátis para pedidos acima de R$100</span>
+                <div class="header__top-actions">
+                    <a href="#">Central de Ajuda</a>
+                    <span>|</span>
+                    <button id="userBtn" aria-label="Perfil">
+                        <i class="fas fa-user"></i> Minha Conta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="header__main">
+            <div class="header__container">
+                <div class="header__brand">
+                    <img src="assets/logo.png" alt="ALEC UNLOCK" class="header__logo-img">
+                    <span class="header__logo">ALEC UNLOCK</span>
+                </div>
+
+                <div class="header__search">
+                    <input type="text" class="header__search-input" placeholder="Buscar produtos..." id="searchInput">
+                    <button class="header__search-btn" aria-label="Buscar">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="header__actions">
+                    <button class="header__cart" onclick="app.goToPage('wallet')" aria-label="Carteira" title="Minha Carteira">
+                        <i class="fas fa-wallet"></i>
+                    </button>
+                    <button class="header__cart" onclick="app.goToPage('cart')" aria-label="Carrinho">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="header__logout" id="logoutBtn" onclick="app.logout()" style="display: none;" aria-label="Sair">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+                <!-- Sidebar Toggle Button -->
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="header__categories">
+            <div class="categories__container">
+                <a href="#" class="category-link">Monitores</a>
+                <a href="#" class="category-link">Gadgets</a>
+                <a href="#" class="category-link">Acessórios</a>
+                <a href="#" class="category-link">Promoções</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main">
+        <!-- HOME PAGE -->
+        <section class="page" id="homePage" data-page="home">
+            <div class="hero" id="heroBanner">
+                <div class="hero__content">
+                    <h1 class="hero__title">ALEC UNLOCK</h1>
+                    <p class="hero__subtitle">Produtos digitais com qualidade e segurança</p>
+                </div>
+                <div class="hero__overlay"></div>
+            </div>
+
+            <!-- Produtos Destacados -->
+            <section class="featured">
+                <h2 class="section__title">Nossos Produtos</h2>
+                <div class="products__grid" id="featuredGrid">
+                    <!-- Será preenchido por JS -->
+                </div>
+                <div class="featured__cta">
+                    <button class="btn btn--primary" onclick="app.goToPage('products')">
+                        Ver Todos os Produtos
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <!-- PRODUCTS PAGE -->
+        <section class="page" id="productsPage" data-page="products">
+            <div class="products-wrapper">
+                <!-- Sidebar de Filtros -->
+                <aside class="products-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-filter"></i> FILTROS
+                        </h3>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h4>Categoria</h4>
+                        <div class="filter-options">
+                            <button class="filter__btn active" data-filter="all">Todos</button>
+                            <button class="filter__btn" data-filter="tools">Ferramentas</button>
+                            <button class="filter__btn" data-filter="kits">Kits</button>
+                            <button class="filter__btn" data-filter="acessorios">Acessórios</button>
+                            <button class="filter__btn" data-filter="premium">Premium</button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h4>Tipo de Envio</h4>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> Frete Grátis</label></li>
+                            <li><label><input type="checkbox"> Entrega Rápida</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h4>Avaliação</h4>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> 5 ⭐</label></li>
+                            <li><label><input type="checkbox"> 4 ⭐ acima</label></li>
+                            <li><label><input type="checkbox"> 3 ⭐ acima</label></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="products-main">
+                    <div class="products-header">
+                        <h2>Resultados para "Produtos"</h2>
+                        <select class="sort-by">
+                            <option value="relevance">Mais Relevantes</option>
+                            <option value="newest">Mais Recentes</option>
+                            <option value="price-low">Menor Preço</option>
+                            <option value="price-high">Maior Preço</option>
+                        </select>
+                    </div>
+
+                    <!-- Grid de Produtos -->
+                    <div class="products__grid" id="productsGrid">
+                        <!-- Será preenchido por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CART PAGE -->
+        <section class="page" id="cartPage" data-page="cart">
+            <div class="cart">
+                <h2 class="section__title">Seu Carrinho</h2>
+                
+                <div class="cart__empty" id="cartEmpty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Seu carrinho está vazio</p>
+                    <button class="btn btn--primary" onclick="app.goToPage('products')">
+                        Continuar Comprando
+                    </button>
+                </div>
+
+                <div class="cart__content" id="cartContent" style="display: none;">
+                    <div class="cart__items" id="cartItems">
+                        <!-- Será preenchido por JS -->
+                    </div>
+
+                    <div class="cart__summary">
+                        <div class="summary__row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary__row">
+                            <span>Frete:</span>
+                            <span id="shipping">Grátis</span>
+                        </div>
+                        <div class="summary__divider"></div>
+                        <div class="summary__row summary__row--total">
+                            <span>Total:</span>
+                            <span id="total">R$ 0,00</span>
+                        </div>
+                        <button class="btn btn--primary btn--block" id="checkoutBtn">
+                            Prosseguir para Pagamento
+                        </button>
+                        <button class="btn btn--secondary btn--block" onclick="app.goToPage('products')">
+                            Continuar Comprando
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WALLET PAGE -->
+        <section class="page" id="walletPage" data-page="wallet">
+            <div class="wallet">
+                <!-- Header da Carteira -->
+                <div class="wallet__header">
+                    <div class="wallet__title-section">
+                        <h1 class="wallet__main-title">
+                            <i class="fas fa-wallet"></i> Minha Carteira Digital
+                        </h1>
+                        <p class="wallet__subtitle">Gerencie seu saldo, faça recargas e acompanhe suas transações</p>
+                    </div>
+                </div>
+
+                <!-- Cards de Ações Rápidas -->
+                <div class="wallet__quick-actions">
+                    <div class="quick-action-card" onclick="app.scrollToWalletTab('recharge')">
+                        <div class="quick-action__icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="quick-action__content">
+                            <h3>Recarregar</h3>
+                            <p>Adicione saldo via PIX</p>
+                        </div>
+                        <i class="fas fa-arrow-right quick-action__arrow"></i>
+                    </div>
+
+                    <div class="quick-action-card" onclick="app.scrollToWalletTab('withdraw')">
+                        <div class="quick-action__icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="quick-action__content">
+                            <h3>Sacar</h3>
+                            <p>Retire seus fundos</p>
+                        </div>
+                        <i class="fas fa-arrow-right quick-action__arrow"></i>
+                    </div>
+
+                    <div class="quick-action-card" onclick="app.scrollToWalletTab('pix-keys')">
+                        <div class="quick-action__icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="quick-action__content">
+                            <h3>PIX Keys</h3>
+                            <p>Gerencie suas chaves</p>
+                        </div>
+                        <i class="fas fa-arrow-right quick-action__arrow"></i>
+                    </div>
+
+                    <div class="quick-action-card" onclick="app.scrollToWalletTab('history')">
+                        <div class="quick-action__icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="quick-action__content">
+                            <h3>Histórico</h3>
+                            <p>Veja suas transações</p>
+                        </div>
+                        <i class="fas fa-arrow-right quick-action__arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Saldo Principal -->
+                <div class="wallet__balance-main">
+                    <div class="balance-main__card">
+                        <div class="balance-main__header">
+                            <span class="balance-main__label">Saldo Disponível</span>
+                            <i class="fas fa-eye balance-main__toggle" onclick="app.toggleBalanceVisibility()"></i>
+                        </div>
+                        <div class="balance-main__amount" id="walletBalanceAmount">R$ 0,00</div>
+                        <div class="balance-main__actions">
+                            <button class="btn btn--primary btn--small" onclick="app.scrollToWalletTab('recharge')">
+                                <i class="fas fa-plus"></i> Recarregar
+                            </button>
+                            <button class="btn btn--secondary btn--small" onclick="app.scrollToWalletTab('withdraw')">
+                                <i class="fas fa-arrow-down"></i> Sacar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abas da Carteira -->
+                <div class="wallet__tabs">
+                    <button class="wallet__tab-btn active" data-tab="recharge">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Recarga</span>
+                    </button>
+                    <button class="wallet__tab-btn" data-tab="withdraw">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>Saque</span>
+                    </button>
+                    <button class="wallet__tab-btn" data-tab="pix-keys">
+                        <i class="fas fa-key"></i>
+                        <span>PIX</span>
+                    </button>
+                    <button class="wallet__tab-btn" data-tab="history">
+                        <i class="fas fa-history"></i>
+                        <span>Histórico</span>
+                    </button>
+                </div>
+
+                <!-- TAB: RECARGA -->
+                <div class="wallet__tab-content active" data-tab-content="recharge">
+                    <div class="wallet__tab-panel">
+                        <div class="tab-panel__header">
+                            <h2>Recarregar Carteira</h2>
+                            <p>Adicione saldo instantaneamente via PIX</p>
+                        </div>
+
+                        <div class="recharge__amount-selector">
+                            <h3>Escolha o valor</h3>
+                            <div class="amount-buttons">
+                                <button class="amount-btn" onclick="app.setRechargeAmount(20)">R$ 20</button>
+                                <button class="amount-btn" onclick="app.setRechargeAmount(50)">R$ 50</button>
+                                <button class="amount-btn" onclick="app.setRechargeAmount(100)">R$ 100</button>
+                                <button class="amount-btn" onclick="app.setRechargeAmount(200)">R$ 200</button>
+                                <button class="amount-btn custom" onclick="document.getElementById('rechargeAmount').focus()">Outro</button>
+                            </div>
+                            <div class="custom-amount">
+                                <input type="number" id="rechargeAmount" placeholder="Digite o valor" min="1" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="recharge__actions">
+                            <button class="btn btn--primary btn--large btn--block" onclick="app.startRecharge()">
+                                <i class="fas fa-qrcode"></i>
+                                Gerar QR Code PIX
+                            </button>
+                        </div>
+
+                        <div class="recharge__features">
+                            <div class="feature-item">
+                                <i class="fas fa-bolt"></i>
+                                <span>Recarga instantânea</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>100% seguro</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Disponível 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: SACAR -->
+                <div class="wallet__tab-content" data-tab-content="withdraw">
+                    <div class="wallet__tab-panel">
+                        <div class="tab-panel__header">
+                            <h2>Solicitar Saque</h2>
+                            <p>Retire seus fundos para sua conta PIX</p>
+                        </div>
+
+                        <form class="withdraw__form" onsubmit="app.requestWithdraw(); return false;">
+                            <div class="form__group">
+                                <label for="withdrawAmount">Valor do Saque</label>
+                                <div class="input-with-icon">
+                                    <span class="input-icon">R$</span>
+                                    <input type="number" id="withdrawAmount" placeholder="0,00" min="1" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="withdrawPixKey">Chave PIX de Destino</label>
+                                <select id="withdrawPixKey" required>
+                                    <option value="">Selecione uma chave PIX...</option>
+                                </select>
+                                <button type="button" class="btn btn--link" onclick="app.scrollToWalletTab('pix-keys')">
+                                    <i class="fas fa-plus"></i> Cadastrar nova chave
+                                </button>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="withdrawPassword">Confirme sua Senha</label>
+                                <input type="password" id="withdrawPassword" placeholder="Digite sua senha" required>
+                            </div>
+
+                            <div class="withdraw__summary">
+                                <div class="summary-item">
+                                    <span>Valor solicitado:</span>
+                                    <span id="withdrawSummaryAmount">R$ 0,00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Taxa de saque:</span>
+                                    <span>R$ 0,00</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>Valor a receber:</span>
+                                    <span id="withdrawSummaryTotal">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--primary btn--large btn--block">
+                                <i class="fas fa-paper-plane"></i>
+                                Solicitar Saque
+                            </button>
+                        </form>
+
+                        <div class="withdraw__info">
+                            <div class="info-box info-box--warning">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <h4>Informações Importantes</h4>
+                                    <ul>
+                                        <li>Saques são processados em até 24 horas</li>
+                                        <li>Valor mínimo: R$ 10,00</li>
+                                        <li>Taxa de processamento: R$ 0,00 (gratuito)</li>
+                                        <li>Transferência via PIX após aprovação</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: CHAVES PIX -->
+                <div class="wallet__tab-content" data-tab-content="pix-keys">
+                    <div class="wallet__tab-panel">
+                        <div class="tab-panel__header">
+                            <h2>Minhas Chaves PIX</h2>
+                            <p>Gerencie suas chaves para receber saques</p>
+                        </div>
+
+                        <div class="pix-keys__grid" id="pixKeysList">
+                            <!-- Será preenchido por JS -->
+                        </div>
+
+                        <div class="pix-keys__add-form">
+                            <h3>Adicionar Nova Chave</h3>
+
+                            <div class="form__group">
+                                <label for="pixKeyType">Tipo de Chave</label>
+                                <select id="pixKeyType">
+                                    <option value="cpf">CPF</option>
+                                    <option value="email">E-mail</option>
+                                    <option value="telefone">Telefone</option>
+                                    <option value="aleatoria">Chave Aleatória</option>
+                                </select>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="pixKeyValue">Valor da Chave</label>
+                                <input type="text" id="pixKeyValue" placeholder="Digite sua chave PIX">
+                                <small class="form__help" id="pixKeyHelp">Digite apenas números para CPF/telefone</small>
+                            </div>
+
+                            <button class="btn btn--primary btn--block" onclick="app.savePixKey()">
+                                <i class="fas fa-save"></i>
+                                Salvar Chave PIX
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: HISTÓRICO -->
+                <div class="wallet__tab-content" data-tab-content="history">
+                    <div class="wallet__tab-panel">
+                        <div class="tab-panel__header">
+                            <h2>Histórico de Transações</h2>
+                            <p>Acompanhe todas as suas movimentações</p>
+                        </div>
+
+                        <div class="history__filters">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="search" id="historySearch" placeholder="Buscar por descrição, valor..." class="form__input">
+                            </div>
+                            <select id="historyFilter" class="form__select">
+                                <option value="all">Todas as transações</option>
+                                <option value="credit">Recargas (+)</option>
+                                <option value="debit">Saques (-)</option>
+                                <option value="purchase">Compras</option>
+                            </select>
+                        </div>
+
+                        <div class="history__list" id="walletHistoryList">
+                            <!-- Será preenchido por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__grid">
+        <div class="site-footer__column">
+          <h3>ATENDIMENTO AO CLIENTE</h3>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Como Comprar</a>
+          <a href="#">Métodos de Pagamento</a>
+          <a href="#">Devolução e Reembolso</a>
+          <a href="#">Fale Conosco</a>
+        </div>
+        <div class="site-footer__column">
+          <h3>SOBRE A LOJA</h3>
+          <a href="#">Sobre Nós</a>
+          <a href="#">Políticas</a>
+          <a href="#">Privacidade</a>
+          <a href="#">Programa de Afiliados</a>
+          <a href="#">Ofertas Relâmpago</a>
+        </div>
+        <div class="site-footer__column">
+          <h3>PAGAMENTO</h3>
+          <div class="footer__payments">
+            <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
+            <span><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+            <span><i class="fa-solid fa-credit-card"></i> Elo</span>
+            <span><i class="fa-solid fa-barcode"></i> Boleto</span>
+            <span><i class="fa-solid fa-qrcode"></i> Pix</span>
+          </div>
+        </div>
+        <div class="site-footer__column">
+          <h3>SIGA-NOS</h3>
+          <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+          <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+          <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+        <div class="site-footer__column">
+          <h3>BAIXAR APP</h3>
+          <div class="footer__app-badges">
+            <button class="btn btn--secondary btn--small">App Store</button>
+            <button class="btn btn--secondary btn--small">Google Play</button>
+          </div>
+        </div>
+        <div class="site-footer__column site-footer__support">
+          <h3>SUPORTE</h3>
+          <a class="footer__support-link" href="https://t.me/suporte_Alec_unlock" target="_blank" rel="noreferrer noopener">
+            <i class="fab fa-telegram-plane"></i> Suporte Telegram
+          </a>
+          <button id="adminSecretBtn" class="btn btn--secondary btn--small admin-secret-btn" type="button">
+            Administração
+          </button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 ALEC UNLOCK. Todos os direitos reservados.</span>
+        <span>País e região: Brasil</span>
+      </div>
+    </footer>
+
+    <!-- Barra móvel rápida para mobile -->
+    <!-- ========== MODALS ========== -->
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal__overlay" onclick="app.closeModal('loginModal')"></div>
+        <div class="modal__content modal__content--auth">
+            <button class="modal__close" onclick="app.closeModal('loginModal')">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="auth__header">
+                <div class="auth__brand">
+                    <div class="auth__logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="auth__brand-text">
+                        <h1>ALEC UNLOCK</h1>
+                        <span>Área do Cliente</span>
+                    </div>
+                </div>
+                <h2 class="auth__title">Bem-vindo de volta!</h2>
+                <p class="auth__subtitle">Entre na sua conta para continuar</p>
+            </div>
+
+            <form class="auth__form" id="loginForm">
+                <div class="form__group">
+                    <label for="loginIdentifier" class="form__label">
+                        <i class="fas fa-user"></i>
+                        Email ou CPF
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="loginIdentifier" class="form__input" placeholder="Digite seu email ou CPF" required>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form__group">
+                    <label for="loginPassword" class="form__label">
+                        <i class="fas fa-lock"></i>
+                        Senha
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="password" id="loginPassword" class="form__input" placeholder="Digite sua senha" required>
+                        <div class="input-icon">
+                            <i class="fas fa-eye" id="togglePassword" onclick="app.togglePasswordVisibility('loginPassword')"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form__options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Lembrar de mim
+                    </label>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block btn--large">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Entrar na Conta</span>
+                </button>
+            </form>
+
+            <div class="auth__divider">
+                <span class="divider-text">ou</span>
+            </div>
+
+            <div class="auth__social">
+                <button class="btn btn--social btn--google">
+                    <i class="fab fa-google"></i>
+                    Continuar com Google
+                </button>
+            </div>
+
+            <div class="auth__footer">
+                <p class="auth__footer-text">
+                    Não tem uma conta?
+                    <button type="button" class="btn btn--link" onclick="app.openModal('registerModal'); app.closeModal('loginModal');">
+                        Cadastre-se gratuitamente
+                    </button>
+                </p>
+            </div>
+
+            <div class="auth__security">
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Conexão segura</span>
+                </div>
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i>
+                    <span>Seus dados protegidos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal__overlay" onclick="app.closeModal('registerModal')"></div>
+        <div class="modal__content modal__content--auth">
+            <button class="modal__close" onclick="app.closeModal('registerModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth__header">
+                <div class="auth__logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2 class="auth__title">Crie sua Conta</h2>
+                <p class="auth__subtitle">Cadastre-se e comece a comprar agora</p>
+            </div>
+
+            <form class="auth__form" id="registerForm">
+                <div class="form__group">
+                    <label for="registerName">
+                        <i class="fas fa-user"></i> Nome Completo
+                    </label>
+                    <input type="text" id="registerName" placeholder="Seu Nome" required>
+                </div>
+                <div class="form__group">
+                    <label for="registerEmail">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form__group">
+                    <label for="registerCPF">
+                        <i class="fas fa-id-card"></i> CPF (opcional)
+                    </label>
+                    <input type="text" id="registerCPF" placeholder="000.000.000-00" inputmode="numeric">
+                </div>
+                <div class="form__group">
+                    <label for="registerPhone">
+                        <i class="fas fa-phone"></i> Telefone
+                    </label>
+                    <input type="tel" id="registerPhone" placeholder="(11) 99999-9999" inputmode="tel">
+                </div>
+                <div class="form__group">
+                    <label for="registerPassword">
+                        <i class="fas fa-key"></i> Senha
+                    </label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block btn--large">
+                    <i class="fas fa-user-check"></i> Cadastrar
+                </button>
+            </form>
+
+            <div class="auth__divider">
+                <span>Já tem conta?</span>
+            </div>
+
+            <button type="button" class="btn btn--secondary btn--block btn--large" onclick="app.openModal('loginModal'); app.closeModal('registerModal');">
+                <i class="fas fa-sign-in-alt"></i> Fazer Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal__overlay" onclick="app.closeModal('checkoutModal')"></div>
+        <div class="modal__content modal__content--large">
+            <header class="modal__header">
+                <h3>Finalizar Compra</h3>
+                <button class="modal__close" onclick="app.closeModal('checkoutModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <form class="modal__body" id="checkoutForm">
+                <div class="checkout__grid">
+                    <!-- Resumo do Pedido -->
+                    <div class="checkout__summary">
+                        <h4>Resumo do Pedido</h4>
+                        <div class="order-items" id="checkoutItems">
+                            <!-- Será preenchido por JS -->
+                        </div>
+                        <div class="order-total">
+                            <strong id="checkoutTotal">R$ 0,00</strong>
+                        </div>
+                        <div class="wallet-payment-note" id="checkoutWalletBalance" style="margin-top: 16px; font-weight: 600; color: var(--accent);">
+                            Saldo da carteira: R$ 0,00
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Pagamento -->
+                    <div class="checkout__form">
+                        <h4>Dados para Pagamento</h4>
+                        <p style="margin-bottom: 1rem; color: #66ff66;">O valor será debitado do saldo da sua carteira digital.</p>
+
+                        <div class="form__group">
+                            <label for="checkoutName">Nome Completo</label>
+                            <input type="text" id="checkoutName" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="checkoutEmail">Email</label>
+                            <input type="email" id="checkoutEmail" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="checkoutPhone">Telefone</label>
+                            <input type="tel" id="checkoutPhone" required inputmode="tel">
+                        </div>
+
+                        <h5>Endereço de Entrega</h5>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="checkoutCEP">CEP</label>
+                                <input type="text" id="checkoutCEP" placeholder="00000-000" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="checkoutEstado">Estado</label>
+                                <input type="text" id="checkoutEstado" placeholder="SP" maxlength="2">
+                            </div>
+                            <div class="form__group">
+                                <label for="checkoutCidade">Cidade</label>
+                                <input type="text" id="checkoutCidade" placeholder="São Paulo">
+                            </div>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="checkoutBairro">Bairro</label>
+                            <input type="text" id="checkoutBairro" placeholder="Centro">
+                        </div>
+
+                        <div class="form__group">
+                            <label for="checkoutEndereco">Endereço</label>
+                            <input type="text" id="checkoutEndereco" placeholder="Rua...">
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label for="checkoutNumero">Número</label>
+                                <input type="text" id="checkoutNumero" placeholder="123">
+                            </div>
+                            <div class="form__group">
+                                <label for="checkoutComplemento">Complemento</label>
+                                <input type="text" id="checkoutComplemento" placeholder="Apto 42">
+                            </div>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="submit" class="btn btn--primary btn--block">
+                                Pagar com Saldo
+                            </button>
+                            <button type="button" class="btn btn--secondary btn--block" onclick="app.closeModal('checkoutModal')">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment PIX Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <header class="modal__header">
+                <h3>Pagamento PIX</h3>
+                <button class="modal__close" onclick="app.closeModal('paymentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <div class="modal__body">
+                <div class="payment__content">
+                    <div class="payment__qr" id="paymentQR">
+                        <img id="qrCodeImg" src="" alt="QR Code PIX">
+                    </div>
+                    <p class="payment__text">Escaneie o QR Code com seu celular</p>
+                    <div class="payment__code">
+                        <input type="text" id="pixCode" readonly>
+                        <button type="button" class="btn btn--small" onclick="app.copyPixCode()">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="payment__status" id="paymentStatus">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Aguardando pagamento...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal__overlay" onclick="app.closeModal('profileModal')"></div>
+        <div class="modal__content modal__content--auth">
+            <button class="modal__close" onclick="app.closeModal('profileModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth__header">
+                <div class="auth__logo">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 class="auth__title">Meu Perfil</h2>
+                <p class="auth__subtitle">Seus dados e informações</p>
+            </div>
+
+            <div class="profile__container">
+                <div class="profile__info" id="profileInfo">
+                    <!-- Será preenchido por JS -->
+                </div>
+            </div>
+
+            <div class="profile__actions">
+                <button class="btn btn--secondary btn--block btn--large" onclick="app.logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal__overlay" onclick="app.closeModal('adminLoginModal')"></div>
+        <div class="modal__content">
+            <header class="modal__header">
+                <h3>Login Administrativo</h3>
+                <button class="modal__close" onclick="app.closeModal('adminLoginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <form class="modal__body" id="adminLoginForm">
+                <div class="form__group">
+                    <label for="adminPassword">Senha de Segurança</label>
+                    <input type="password" id="adminPassword" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productDetailsModal">
+        <div class="modal__overlay" onclick="app.closeModal('productDetailsModal')"></div>
+        <div class="modal__content modal__content--large">
+            <header class="modal__header">
+                <h3 id="productDetailsTitle">Detalhes do Produto</h3>
+                <button class="modal__close" onclick="app.closeModal('productDetailsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <div class="modal__body">
+                <div class="product-details__container">
+                    <!-- Galeria de Imagens -->
+                    <div class="product-gallery">
+                        <div class="gallery__main">
+                            <img id="productDetailsMainImage" src="" alt="Produto" class="gallery__main-img">
+                        </div>
+                        <div class="gallery__thumbnails" id="productDetailsThumbnails">
+                            <!-- Será preenchido por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Informações do Produto -->
+                    <div class="product-details__info">
+                        <h2 id="productDetailsName"></h2>
+                        <div class="product-details__price">
+                            <span class="price__value" id="productDetailsPrice"></span>
+                        </div>
+                        
+                        <div class="product-details__description">
+                            <h4>Descrição</h4>
+                            <p id="productDetailsDesc"></p>
+                        </div>
+
+                        <div class="product-details__actions">
+                            <button class="btn btn--secondary btn--block" id="detailsAddToCartBtn">
+                                <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                            </button>
+                            <button class="btn btn--primary btn--block" id="detailsBuyBtn">
+                                <i class="fas fa-credit-card"></i> Comprar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal__overlay" onclick="app.closeModal('adminModal')"></div>
+        <div class="modal__content modal__content--large">
+            <header class="modal__header">
+                <h3>Painel Administrativo</h3>
+                <button class="modal__close" onclick="app.closeModal('adminModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <div class="modal__body admin-modal-body">
+                <div class="admin-panel-tabs">
+                    <button type="button" class="admin-tab active" data-tab="products" onclick="app.switchAdminTab('products')">Produtos</button>
+                    <button type="button" class="admin-tab" data-tab="theme" onclick="app.switchAdminTab('theme')">Tema</button>
+                    <button type="button" class="admin-tab" data-tab="wallets" onclick="app.switchAdminTab('wallets')">Saldos</button>
+                </div>
+
+                <div id="adminProductsPanel" class="admin-panel-section">
+                    <h4>Produto</h4>
+                    <form id="adminProductForm">
+                        <input type="hidden" id="adminProductId">
+                        <div class="form__group">
+                            <label for="adminProductName">Nome</label>
+                            <input type="text" id="adminProductName" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductCategory">Categoria</label>
+                            <input type="text" id="adminProductCategory" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductPrice">Preço</label>
+                            <input type="number" step="0.01" id="adminProductPrice" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductDescription">Descrição</label>
+                            <textarea id="adminProductDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductCover">Imagem de Capa (URL)</label>
+                            <input type="url" id="adminProductCover" placeholder="https://...">
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductImage1">Imagem 1 (URL)</label>
+                            <input type="url" id="adminProductImage1" placeholder="https://...">
+                        </div>
+                        <div class="form__group">
+                            <label for="adminProductImage2">Imagem 2 (URL)</label>
+                            <input type="url" id="adminProductImage2" placeholder="https://...">
+                        </div>
+                        <div class="admin-form-grid">
+                            <label><input type="checkbox" id="adminProductInStock" checked> Em estoque</label>
+                            <label><input type="checkbox" id="adminProductPopular"> Destaque</label>
+                            <label><input type="checkbox" id="adminProductNew"> Novo</label>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block">Salvar Produto</button>
+                    </form>
+
+                    <h4>Produtos Cadastrados</h4>
+                    <div id="adminProductList" class="admin-product-list"></div>
+                </div>
+
+                <div id="adminThemePanel" class="admin-panel-section" style="display:none;">
+                    <h4>Configurar Tema</h4>
+                    <form id="adminThemeForm">
+                        <div class="form__group">
+                            <label for="adminThemePrimary">Cor Primária</label>
+                            <input type="color" id="adminThemePrimary">
+                        </div>
+                        <div class="form__group">
+                            <label for="adminThemeSecondary">Cor Secundária</label>
+                            <input type="color" id="adminThemeSecondary">
+                        </div>
+                        <div class="form__group">
+                            <label for="adminThemeBackground">Fundo da Página</label>
+                            <input type="color" id="adminThemeBackground">
+                        </div>
+                        <div class="form__group">
+                            <label for="adminThemeButtonText">Texto do Botão</label>
+                            <input type="color" id="adminThemeButtonText">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block">Salvar Cores</button>
+                    </form>
+
+                    <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+
+                    <h4>Banner do Site</h4>
+                    <form id="adminBannerForm">
+                        <div class="form__group">
+                            <label for="adminBannerImage">URL da Imagem do Banner</label>
+                            <input type="url" id="adminBannerImage" placeholder="https://exemplo.com/banner.jpg">
+                            <small style="display: block; margin-top: 8px; color: var(--text-tertiary); line-height: 1.6;">
+                                <strong style="color: var(--text-primary);">ℹ️ Instruções:</strong><br>
+                                • Use um link HTTP/HTTPS completo (ex: https://seu-site.com/banner.jpg)<br>
+                                • Tamanho recomendado: 1200x300px<br>
+                                • ❌ Não funciona: copiar links do navegador que começam com "blob:"<br>
+                                • ✅ Funciona: Imgur, Cloudinary, seu servidor, etc.
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--block">Salvar Banner</button>
+                    </form>
+                </div>
+
+                <div id="adminWalletsPanel" class="admin-panel-section" style="display:none;">
+                    <h4>Gerenciar Saldos dos Usuários</h4>
+                    <div class="admin-wallets-toolbar">
+                        <button type="button" class="btn btn--secondary btn--small" onclick="app.loadAdminWallets()">
+                            <i class="fas fa-sync"></i> Atualizar
+                        </button>
+                        <input type="text" id="adminWalletsSearch" placeholder="Buscar por nome ou email..." class="admin-search-input">
+                    </div>
+                    <div id="adminWalletsContainer" class="admin-wallets-table-wrapper">
+                        <table class="admin-wallets-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>CPF</th>
+                                    <th>Saldo</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminWalletsTableBody">
+                                <tr><td colspan="6" class="text-center" style="padding: 20px;">Carregando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal para editar saldo -->
+                <div class="modal" id="adminEditWalletModal" style="display:none;">
+                    <div class="modal__overlay" onclick="app.closeModal('adminEditWalletModal')"></div>
+                    <div class="modal__content">
+                        <header class="modal__header">
+                            <h3>Editar Saldo do Usuário</h3>
+                            <button class="modal__close" onclick="app.closeModal('adminEditWalletModal')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </header>
+                        <form class="modal__body" id="adminEditWalletForm">
+                            <div class="form__group">
+                                <label>Usuário</label>
+                                <p id="editWalletUserInfo" style="font-weight: bold; color: var(--primary);"></p>
+                            </div>
+                            <div class="form__group">
+                                <label>Saldo Atual</label>
+                                <p id="editWalletCurrentBalance" style="font-weight: bold; color: var(--accent);"></p>
+                            </div>
+                            <div class="form__group">
+                                <label for="editWalletNewBalance">Novo Saldo (R$)</label>
+                                <input type="number" id="editWalletNewBalance" step="0.01" min="0" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="editWalletMotivo">Motivo da Alteração</label>
+                                <input type="text" id="editWalletMotivo" placeholder="Ex: Crédito manual, Correção, etc" required>
+                            </div>
+                            <input type="hidden" id="editWalletUserId">
+                            <button type="submit" class="btn btn--primary btn--block">Atualizar Saldo</button>
+                        </form>
+                    </div>
+                </div>
+
+                <button class="btn btn--secondary btn--block admin-logout-btn" type="button" onclick="app.adminLogout()">
+                  Encerrar sessão administrativa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast (notificações) -->
+    <div class="toast" id="toast">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__header">
+            <div class="sidebar__brand">
+                <img src="assets/logo.png" alt="ALEC UNLOCK" class="sidebar__logo">
+                <span class="sidebar__title">ALEC UNLOCK</span>
+            </div>
+            <button class="sidebar__close" id="sidebarClose" aria-label="Fechar menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="sidebar__user-info" id="sidebarUserInfo" style="display: none;">
+            <div class="sidebar__user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="sidebar__user-details">
+                <div class="sidebar__user-name">Nome do Usuário</div>
+                <div class="sidebar__user-email">email@exemplo.com</div>
+            </div>
+        </div>
+
+        <nav class="sidebar__nav">
+            <a href="#" class="sidebar__link" onclick="app.goToPage('home')">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" class="sidebar__link" onclick="app.goToPage('products')">
+                <i class="fas fa-box"></i>
+                <span>Produtos</span>
+            </a>
+            <a href="#" class="sidebar__link" onclick="app.goToPage('wallet')">
+                <i class="fas fa-wallet"></i>
+                <span>Carteira</span>
+            </a>
+            <a href="#" class="sidebar__link" onclick="app.goToPage('cart')">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Carrinho</span>
+                <span class="sidebar__badge" id="sidebarCartBadge">0</span>
+            </a>
+            <a href="#" class="sidebar__link" onclick="app.goToPage('orders')">
+                <i class="fas fa-list"></i>
+                <span>Meus Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar__auth-buttons" id="sidebarAuthButtons">
+            <button class="sidebar__auth-btn sidebar__auth-btn--login" id="sidebarLoginBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Fazer Login</span>
+            </button>
+            <button class="sidebar__auth-btn sidebar__auth-btn--register" id="sidebarRegisterBtn">
+                <i class="fas fa-user-plus"></i>
+                <span>Cadastrar</span>
+            </button>
+        </div>
+
+        <div class="sidebar__footer">
+            <button class="sidebar__auth-btn sidebar__auth-btn--logout" id="sidebarLogoutBtn" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- SOBRE -->
+    <div class="footer-box">
+      <h3>ALMD Tecnologia</h3>
+      <p>Soluções digitais, manutenção e suporte para computadores e sistemas.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-box">
+      <h3>Links rápidos</h3>
+      <a href="#">🏠 Home</a>
+      <a href="#">🛠️ Serviços</a>
+      <a href="#">📞 Contato</a>
+      <a href="#">💬 Suporte</a>
+    </div>
+
+    <!-- CONTATO -->
+    <div class="footer-box">
+      <h3>Contato</h3>
+      <p>📧 contato@almd.com</p>
+      <p>📱 WhatsApp: (31) 9xxxx-xxxx</p>
+      <p>📍 Itabira - MG</p>
+    </div>
+
+    <!-- PAGAMENTOS -->
+    <div class="footer-box">
+      <h3>Pagamentos</h3>
+      <div class="icons">
+        <i class="fa-brands fa-pix"></i>
+        <i class="fa-solid fa-credit-card"></i>
+        <i class="fa-solid fa-barcode"></i>
+        <i class="fa-brands fa-paypal"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 ALMD Tecnologia — Todos os direitos reservados
+  </div>
+</footer>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</body>
+</html>

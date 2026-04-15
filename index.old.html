@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEC UNLOCK - Loja de Produtos Digitais</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-unlock"></i> ALEC UNLOCK</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="home">Início</button>
+                    <button class="nav-btn" data-section="products">Produtos</button>
+                    <button class="nav-btn" data-section="cart">Carrinho <span id="cartBadge" class="badge">0</span></button>
+                </nav>
+                <div class="user-section">
+                    <button id="userBtn" class="user-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Entrar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2>Bem-vindo à ALEC UNLOCK</h2>
+                        <p>Produtos digitais de alta qualidade para gamers e profissionais</p>
+                        <button class="btn-primary" onclick="mostrarProdutos()">Ver Produtos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productsSection" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nossos Produtos</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="tools">Ferramentas</button>
+                        <button class="filter-btn" data-filter="kits">Kits</button>
+                        <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+                        <button class="filter-btn" data-filter="premium">Premium</button>
+                    </div>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cartSection" class="section">
+            <div class="container">
+                <div class="cart-container">
+                    <h2>Seu Carrinho</h2>
+                    <div id="cartItems" class="cart-items">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="cart-total">
+                        <div class="total-row">
+                            <span>Total:</span>
+                            <span id="cartTotal">R$ 0,00</span>
+                        </div>
+                        <button id="checkoutBtn" class="btn-primary" disabled>Finalizar Compra</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Entrar na sua conta</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginIdentifier">Email ou CPF</label>
+                        <input type="text" id="loginIdentifier" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+                <div class="modal-footer">
+                    <p>Não tem conta? <a href="#" id="showRegister">Cadastre-se</a></p>
+                    <a href="#" id="forgotPassword">Esqueceu a senha?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar conta</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nome completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerCPF">CPF</label>
+                        <input type="text" id="registerCPF" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Telefone</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Finalizar Compra</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="checkout-grid">
+                        <div class="checkout-items">
+                            <h4>Itens do Pedido</h4>
+                            <div id="checkoutItems">
+                                <!-- Checkout items will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="checkout-form">
+                            <h4>Dados de Entrega</h4>
+                            <div class="form-group">
+                                <label for="checkoutName">Nome completo</label>
+                                <input type="text" id="checkoutName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutEmail">Email</label>
+                                <input type="email" id="checkoutEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutPhone">Telefone</label>
+                                <input type="tel" id="checkoutPhone" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkoutCEP">CEP</label>
+                                    <input type="text" id="checkoutCEP" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkoutEstado">Estado</label>
+                                    <input type="text" id="checkoutEstado" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkoutCidade">Cidade</label>
+                                    <input type="text" id="checkoutCidade" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkoutBairro">Bairro</label>
+                                    <input type="text" id="checkoutBairro" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkoutEndereco">Endereço</label>
+                                    <input type="text" id="checkoutEndereco" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkoutNumero">Número</label>
+                                    <input type="text" id="checkoutNumero" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutComplemento">Complemento</label>
+                                <input type="text" id="checkoutComplemento">
+                            </div>
+                            <div class="checkout-total">
+                                <div class="total-row">
+                                    <span>Total:</span>
+                                    <span id="checkoutTotal">R$ 0,00</span>
+                                </div>
+                                <button type="submit" class="btn-primary">Gerar PIX</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIX Modal -->
+    <div id="pixModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pagamento PIX</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pix-content">
+                    <div class="pix-qr">
+                        <img id="qrCodeImg" src="" alt="QR Code PIX">
+                    </div>
+                    <div class="pix-info">
+                        <p>Escaneie o QR Code ou copie o código PIX abaixo:</p>
+                        <input type="text" id="pixCode" readonly>
+                        <button class="btn-secondary" onclick="copiarPixCode()">Copiar Código</button>
+                    </div>
+                    <div class="pix-status">
+                        <div id="pixStatus">
+                            <i class="fas fa-clock"></i>
+                            <span id="pixStatusText">Aguardando pagamento...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Meu Perfil</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="profileContent">
+                    <!-- Profile content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
