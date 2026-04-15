@@ -1,0 +1,17 @@
+◇ injected env (12) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+Requires loaded
+Express type: function
+Before app
+CWD: C:\Users\alexandre\Pictures\aprendizagem\backend
+__dirname: C:\Users\alexandre\Pictures\aprendizagem\backend
+App created
+App type: function
+Pool created
+Middleware loaded
+Static loaded
+Helpers loaded
+Routes start
+
+✅ Servidor ALEC UNLOCK rodando na porta 3000
+📱 Acesse: http://localhost:3000
+

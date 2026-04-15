@@ -1,0 +1,63 @@
+◇ injected env (12) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Requires loaded
+Express type: function
+Before app
+CWD: C:\Users\alexandre\Pictures\aprendizagem\backend
+__dirname: C:\Users\alexandre\Pictures\aprendizagem\backend
+App created
+App type: function
+Pool created
+Middleware loaded
+Static loaded
+Helpers loaded
+Routes start
+
+✅ Servidor ALEC UNLOCK rodando na porta 3000
+📱 Acesse: http://localhost:3000
+
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ POST /api/auth/register
+Register attempt: {
+  nome: 'Test User',
+  email: 'test_user_1775613479890@example.com',
+  cpf: null
+}
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ POST /api/auth/login
+Login attempt: { identifier: 'test_user_1775613479890@example.com' }
+Login body: { identifier: 'test_user_1775613479890@example.com', senha: '123456' }
+REQ POST /api/auth/login
+Login attempt: { identifier: 'alexandremoder2211@gmail.com' }
+Login body: { identifier: 'alexandremoder2211@gmail.com', senha: '88187892' }
+REQ POST /api/payment/create-pix
+❌ Erro ao criar pagamento: ReferenceError: mercadopago is not defined
+    at C:\Users\alexandre\Pictures\aprendizagem\backend\server.js:462:21
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+REQ GET /api/products
+REQ POST /api/auth/register
+Register attempt: {
+  nome: 'JOSE EUROPA',
+  email: 'alexandremoder2000@gmail.com',
+  cpf: '70511288688'
+}
+REQ POST /api/auth/login
+Login attempt: { identifier: 'alexandremoder2211@gmail.com' }
+Login body: { identifier: 'alexandremoder2211@gmail.com', senha: '88187892' }
+REQ POST /api/auth/login
+Login attempt: { identifier: 'alexandremoder2000@gmail.com' }
+Login body: { identifier: 'alexandremoder2000@gmail.com', senha: '88187892' }
+REQ POST /api/payment/create-pix
+❌ Erro ao criar pagamento: ReferenceError: mercadopago is not defined
+    at C:\Users\alexandre\Pictures\aprendizagem\backend\server.js:462:21
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products
+REQ GET /api/products

@@ -1,0 +1,15 @@
+-- Banco de dados
+CREATE DATABASE IF NOT EXISTS dados;
+USE dados;
+
+-- Tabela de usuários
+CREATE TABLE IF NOT EXISTS users (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    idade INT,
+    senha VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+{ id: 2, categoria: 'kits', nome: 'Kit Pro Gaming', desc: 'Setup completo RGB', preco: 349.00, icon: '🎮', ... }
