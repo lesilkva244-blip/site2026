@@ -6,11 +6,21 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 // const bcryptjs = require('bcryptjs');
+<<<<<<< HEAD
 const mariadb = require('mariadb');
 const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
 const { notifyNewOrder, notifyPaymentConfirmed } = require('./telegram-bot');
+=======
+const { pool } = require('./db');
+const path = require('path');
+const crypto = require('crypto');
+const { notifyNewOrder, notifyPaymentConfirmed } = require('./telegram-bot');
+const paymentRoutes = require('./routes/paymentRoutes');
+const paymentController = require('./controllers/paymentController');
+const paymentService = require('./services/paymentService');
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 
 console.log('Requires loaded');
 
@@ -29,6 +39,7 @@ console.log('App created');
 console.log('App type:', typeof app);
 
 // ==================== POOL DE CONEXÃO ====================
+<<<<<<< HEAD
 const pool = mariadb.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -41,6 +52,10 @@ const pool = mariadb.createPool({
 });
 
 console.log('Pool created');
+=======
+// O pool é importado de backend/db.js para manter a conexão centralizada.
+console.log('Pool loaded from backend/db.js');
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 
 async function columnExists(conn, columnName) {
   const rows = await conn.query(
@@ -50,6 +65,7 @@ async function columnExists(conn, columnName) {
   return rows[0] && rows[0].cnt > 0;
 }
 
+<<<<<<< HEAD
 async function tableExists(conn, tableName) {
   const rows = await conn.query(
     `SELECT COUNT(*) AS cnt FROM information_schema.tables WHERE table_schema = ? AND table_name = ?`,
@@ -124,13 +140,18 @@ async function ensureProductsTable() {
   }
 }
 
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 async function ensureProductsSchema() {
   let conn;
   try {
     conn = await pool.getConnection();
 
+<<<<<<< HEAD
     await ensureProductsTable();
 
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     const expectedColumns = [
       { name: 'criado_por_telegram', definition: 'TINYINT(1) DEFAULT 0' },
       { name: 'criado_por_user_id', definition: 'BIGINT NULL' },
@@ -174,7 +195,11 @@ async function ensureSettingsSchema() {
     if (!rows || rows.length === 0) {
       await conn.query(
         'INSERT INTO settings (name, value) VALUES (?, ?)',
+<<<<<<< HEAD
         ['theme', JSON.stringify({ primary: '#00ff00', primaryDark: '#00aa00', accent: '#00ff88', background: '#000000', buttonText: '#000000' })]
+=======
+        ['theme', JSON.stringify({ primary: '#2563eb', primaryDark: '#1d4ed8', accent: '#3b82f6', background: '#e8f4ff', buttonText: '#ffffff' })]
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       );
     }
   } catch (err) {
@@ -262,6 +287,19 @@ app.get('/favicon.ico', (req, res) => {
   res.status(204).end();
 });
 
+<<<<<<< HEAD
+=======
+app.use('/api', paymentRoutes);
+
+app.post('/api/pagamentos/create', paymentController.createPagamento);
+app.post('/api/webhook', paymentController.webhook);
+app.get('/api/status-pagamento/:paymentId', paymentController.statusPagamento);
+app.get('/api/payment/check/:paymentId', paymentController.statusPagamento);
+app.get('/api/historico/:usuarioId', paymentController.historicoUsuario);
+
+console.log('Payment routes mounted at /api');
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 // ==================== MERCADO PAGO ====================
 const mercadopago = require('mercadopago');
 mercadopago.configure({
@@ -1230,6 +1268,18 @@ app.post('/api/wallet/recharge', async (req, res) => {
       [userId, valor, qrCodeBase64 || null, qrCode, paymentId, 'pendente']
     );
 
+<<<<<<< HEAD
+=======
+    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    await paymentService.savePaymentRecord({
+      paymentId,
+      usuarioId: userId,
+      valor: parseFloat(valor),
+      status: 'pending',
+      expiresAt
+    });
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     res.json({
       success: true,
       message: 'PIX gerado para recarga',
@@ -1831,16 +1881,34 @@ async function ensureWalletSchema() {
 const PORT = process.env.PORT || 3000;
 
 async function startServer() {
+<<<<<<< HEAD
   await ensureUsersTable();
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   await ensureProductsSchema();
   await ensureImagemColumnType();
   await ensureDescricaoColumnType();
   await ensureSettingsSchema();
   await ensureWalletSchema();
+<<<<<<< HEAD
+=======
+  await paymentService.ensurePaymentsSchema();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   app.listen(PORT, () => {
     console.log(`\n✅ Servidor ALEC UNLOCK rodando na porta ${PORT}`);
     console.log(`📱 Acesse: http://localhost:${PORT}\n`);
   });
+<<<<<<< HEAD
+=======
+
+  setInterval(async () => {
+    try {
+      await paymentService.cancelExpiredPayments();
+    } catch (err) {
+      console.error('❌ Falha ao cancelar pagamentos expirados:', err);
+    }
+  }, 60 * 1000);
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 }
 
 startServer();

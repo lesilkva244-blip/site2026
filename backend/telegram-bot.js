@@ -5,9 +5,46 @@
 const TelegramBot = require('node-telegram-bot-api');
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
+<<<<<<< HEAD
 const chatId = process.env.TELEGRAM_CHAT_ID;
 
 const bot = new TelegramBot(token, { polling: true });
+=======
+const chatId = process.env.TELEGRAM_CHAT_ID || process.env.CHAT_ID || process.env.TELEGRAM_CHATID;
+
+let bot = null;
+if (token) {
+  bot = new TelegramBot(token, { polling: true });
+
+  bot.on('polling_error', async (err) => {
+    console.error('❌ Telegram polling error:', err);
+
+    if (err.code === 'ETELEGRAM' && err.response && err.response.statusCode === 409) {
+      console.error('❌ Conflito de polling detectado: outro processo já está usando o mesmo bot token.');
+      console.error('❗ Pare o outro bot ou use uma configuração webhook/sem polling para este bot.');
+      try {
+        await bot.stopPolling(true);
+        console.log('✅ Polling interrompido após conflito.');
+      } catch (stopErr) {
+        console.error('❌ Erro ao interromper polling após conflito:', stopErr);
+      }
+    }
+  });
+} else {
+  bot = {
+    onText: () => {},
+    on: () => {},
+    onPhoto: () => {},
+    sendMessage: async () => {
+      console.error('❌ Bot Telegram não inicializado: TELEGRAM_BOT_TOKEN ausente');
+    },
+    getFile: async () => {
+      throw new Error('Bot Telegram não inicializado');
+    }
+  };
+  console.error('❌ TELEGRAM_BOT_TOKEN não está definido! O bot Telegram não pode iniciar.');
+}
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 
 // Estado temporário do usuário
 const userStates = new Map();

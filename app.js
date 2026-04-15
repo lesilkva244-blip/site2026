@@ -49,7 +49,11 @@ const API = {
 
   // Pagamento
   async createPixPayment(data) {
+<<<<<<< HEAD
     return fetch(`${this.BASE_URL}/payment/create-pix`, {
+=======
+    return fetch(`${this.BASE_URL}/pagamentos/create`, {
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
@@ -57,7 +61,11 @@ const API = {
   },
 
   async checkPayment(paymentId) {
+<<<<<<< HEAD
     return fetch(`${this.BASE_URL}/payment/check/${paymentId}`)
+=======
+    return fetch(`${this.BASE_URL}/status-pagamento/${paymentId}`)
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       .then(r => r.json());
   },
 
@@ -67,6 +75,14 @@ const API = {
       .then(r => r.json());
   },
 
+<<<<<<< HEAD
+=======
+  async getPaymentHistory(userId) {
+    return fetch(`${this.BASE_URL}/historico/${userId}`)
+      .then(r => r.json());
+  },
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   // ===== CARTEIRA / WALLET =====
   async walletBalance(userId) {
     return fetch(`${this.BASE_URL}/wallet/balance/${userId}`)
@@ -182,6 +198,10 @@ const app = {
     cart: [],
     currentPage: 'home',
     currentFilter: 'all',
+<<<<<<< HEAD
+=======
+    searchTerm: '',
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     paymentData: null,
     checkPaymentInterval: null,
     currentPaymentFlow: null,
@@ -237,6 +257,7 @@ const app = {
         this.renderCart();
       } else if (page === 'wallet') {
         this.loadWalletPage();
+<<<<<<< HEAD
       }
     }
 
@@ -247,6 +268,12 @@ const app = {
 
   updateHeaderState() {
     // Não é necessário com o novo layout Shopee
+=======
+      } else if (page === 'orders') {
+        this.loadOrdersPage();
+      }
+    }
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   },
 
   // ========== MENU MOBILE ==========
@@ -300,7 +327,13 @@ const app = {
     const featured = this.state.products.slice(0, 4);
 
     const grid = document.getElementById('featuredGrid');
+<<<<<<< HEAD
     grid.innerHTML = featured.map(p => this.createProductCard(p)).join('');
+=======
+    grid.innerHTML = featured.length > 0
+      ? featured.map(p => this.createProductCard(p)).join('')
+      : '<p style="text-align:center; grid-column:1/-1; width:100%;">Nenhum produto disponível no momento.</p>';
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   },
 
   renderProducts() {
@@ -311,6 +344,18 @@ const app = {
       products = products.filter(p => p.categoria === this.state.currentFilter);
     }
 
+<<<<<<< HEAD
+=======
+    // Filtrar por termo de busca
+    if (this.state.searchTerm) {
+      products = products.filter(p => 
+        p.nome.toLowerCase().includes(this.state.searchTerm) ||
+        p.descricao?.toLowerCase().includes(this.state.searchTerm) ||
+        p.categoria?.toLowerCase().includes(this.state.searchTerm)
+      );
+    }
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     const grid = document.getElementById('productsGrid');
     grid.innerHTML = products.length > 0
       ? products.map(p => this.createProductCard(p)).join('')
@@ -337,11 +382,19 @@ const app = {
           <h4 class="product__name">${product.nome}</h4>
           <div class="product__price">R$ ${parseFloat(product.preco).toFixed(2)}</div>
           <div class="product__actions">
+<<<<<<< HEAD
             <button class="btn btn--secondary btn--small" onclick="app.addToCart(${product.id})" style="flex: 1;" title="Adicionar ao carrinho">
               <i class="fas fa-shopping-cart"></i> Carrinho
             </button>
             <button class="btn btn--primary btn--small" onclick="app.viewProductDetails(${product.id})" style="flex: 1;" title="Ver detalhes e imagens">
               <i class="fas fa-eye"></i> Ver
+=======
+            <button class="btn btn--secondary btn--small" onclick="app.addToCart(${product.id})" title="Adicionar ao carrinho">
+              <i class="fas fa-shopping-cart"></i> Carrinho
+            </button>
+            <button class="btn btn--primary btn--small" onclick="app.viewProductDetails(${product.id})" title="Comprar agora">
+              <i class="fas fa-credit-card"></i> Comprar
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
             </button>
           </div>
         </div>
@@ -598,9 +651,15 @@ const app = {
         const theme = result.data;
         this.applyTheme(theme);
         this.applyBanner(theme.banner);
+<<<<<<< HEAD
         document.getElementById('adminThemePrimary').value = theme.primary || '#00ff00';
         document.getElementById('adminThemeSecondary').value = theme.accent || '#0ea5e9';
         document.getElementById('adminThemeBackground').value = theme.background || '#000000';
+=======
+        document.getElementById('adminThemePrimary').value = theme.primary || '#2563eb';
+        document.getElementById('adminThemeSecondary').value = theme.accent || '#3b82f6';
+        document.getElementById('adminThemeBackground').value = theme.background || '#e8f4ff';
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
         document.getElementById('adminThemeButtonText').value = theme.buttonText || '#ffffff';
         document.getElementById('adminBannerImage').value = theme.banner || '';
       }
@@ -611,11 +670,19 @@ const app = {
 
   applyTheme(theme) {
     if (!theme) return;
+<<<<<<< HEAD
     document.documentElement.style.setProperty('--primary', theme.primary || '#00ff00');
     document.documentElement.style.setProperty('--primary-dark', theme.primaryDark || '#c2410a');
     document.documentElement.style.setProperty('--accent', theme.accent || '#0ea5e9');
     document.documentElement.style.setProperty('--dark-bg', theme.background || '#000000');
     document.documentElement.style.setProperty('--button-text', theme.buttonText || '#ffffff');
+=======
+    document.documentElement.style.setProperty('--primary', theme.primary || '#2563eb'); // Azul padrão
+    document.documentElement.style.setProperty('--primary-dark', theme.primaryDark || '#1d4ed8'); // Azul escuro
+    document.documentElement.style.setProperty('--accent', theme.accent || '#3b82f6'); // Azul claro
+    document.documentElement.style.setProperty('--dark-bg', theme.background || '#e8f4ff'); // Fundo azul claro
+    document.documentElement.style.setProperty('--button-text', theme.buttonText || '#ffffff'); // Branco
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   },
 
   applyBanner(bannerUrl) {
@@ -1066,6 +1133,10 @@ const app = {
       this.closeModal('loginModal');
       this.updateUserBtn();
       this.updateLoggedInBackground();
+<<<<<<< HEAD
+=======
+      await this.loadHeaderBalance();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       this.showToast('✅ Login realizado com sucesso');
       
     } catch (err) {
@@ -1108,6 +1179,10 @@ const app = {
     const logoutBtn = document.getElementById('logoutBtn');
     const sidebarUserInfo = document.getElementById('sidebarUserInfo');
     const sidebarAuthButtons = document.getElementById('sidebarAuthButtons');
+<<<<<<< HEAD
+=======
+    const headerBalance = document.getElementById('headerBalance');
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 
     if (!userBtn) return;
 
@@ -1135,6 +1210,15 @@ const app = {
         sidebarUserInfo.style.display = 'flex';
         sidebarAuthButtons.style.display = 'none';
       }
+<<<<<<< HEAD
+=======
+
+      // Show header balance
+      if (headerBalance) {
+        headerBalance.style.display = 'flex';
+        this.loadHeaderBalance();
+      }
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     } else {
       userBtn.innerHTML = `
         <i class="fas fa-user"></i>
@@ -1150,9 +1234,18 @@ const app = {
         sidebarUserInfo.style.display = 'none';
         sidebarAuthButtons.style.display = 'flex';
       }
+<<<<<<< HEAD
     }
 
     this.updateHeaderState();
+=======
+
+      // Hide header balance
+      if (headerBalance) {
+        headerBalance.style.display = 'none';
+      }
+    }
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   },
 
   updateLoggedInBackground() {
@@ -1315,6 +1408,10 @@ const app = {
       this.showToast('✅ Compra concluída com sucesso! O valor foi debitado da carteira.');
       this.closeModal('checkoutModal');
       await this.loadWalletBalance();
+<<<<<<< HEAD
+=======
+      await this.loadHeaderBalance();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       await this.loadWalletTransactions();
       this.goToPage('home');
     } catch (err) {
@@ -1341,6 +1438,14 @@ const app = {
       paymentId: data.payment_id
     } : null;
 
+<<<<<<< HEAD
+=======
+    const statusEl = document.getElementById('paymentStatus');
+    if (statusEl) {
+      statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Aguardando pagamento...</span>';
+    }
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     this.openModal('paymentModal');
 
     // Iniciar verificação de pagamento
@@ -1367,6 +1472,7 @@ const app = {
 
       try {
         const result = await API.checkPayment(paymentId);
+<<<<<<< HEAD
         
         if (result.success && result.status === 'approved') {
           clearInterval(this.state.checkPaymentInterval);
@@ -1387,11 +1493,69 @@ const app = {
             this.closeModal('paymentModal');
             this.goToPage('home');
           }, 2000);
+=======
+        const statusEl = document.getElementById('paymentStatus');
+
+        if (result.success) {
+          if (result.status === 'approved') {
+            clearInterval(this.state.checkPaymentInterval);
+            if (statusEl) {
+              statusEl.innerHTML = '<i class="fas fa-check-circle"></i> <span>Pagamento aprovado!</span>';
+            }
+
+            const qrImg = document.getElementById('qrCodeImg');
+            if (qrImg) {
+              qrImg.src = '';
+            }
+
+            if (this.state.currentPaymentFlow === 'walletRecharge') {
+              await this.handleWalletRechargeApproved(paymentId);
+              this.state.currentPaymentFlow = null;
+              this.state.pendingRecharge = null;
+              return;
+            }
+
+            this.showToast('✅ Pagamento aprovado! Obrigado pela compra.');
+            this.state.cart = [];
+            this.saveCart();
+            this.updateCartBadge();
+            
+            setTimeout(() => {
+              this.closeModal('paymentModal');
+              this.goToPage('home');
+            }, 2000);
+            return;
+          }
+
+          if (result.status === 'canceled') {
+            clearInterval(this.state.checkPaymentInterval);
+            if (statusEl) {
+              statusEl.innerHTML = '<i class="fas fa-times-circle"></i> <span>Pagamento expirado ou cancelado.</span>';
+            }
+            const qrImg = document.getElementById('qrCodeImg');
+            if (qrImg) {
+              qrImg.src = '';
+            }
+            this.showToast('⚠️ Pagamento expirado ou cancelado.', 'error');
+            setTimeout(() => {
+              this.closeModal('paymentModal');
+            }, 2500);
+            return;
+          }
+
+          if (statusEl) {
+            statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Aguardando pagamento...</span>';
+          }
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
         }
       } catch (err) {
         console.error('Erro ao verificar pagamento:', err);
       }
+<<<<<<< HEAD
     }, 5000); // Verificar a cada 5 segundos
+=======
+    }, 3000); // Verificar a cada 3 segundos
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   },
 
   async handleWalletRechargeApproved(paymentId) {
@@ -1400,6 +1564,10 @@ const app = {
       this.showToast('Recarga concluída, atualizando saldo...', 'success');
       this.closeModal('paymentModal');
       await this.loadWalletBalance();
+<<<<<<< HEAD
+=======
+      await this.loadHeaderBalance();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       await this.loadWalletTransactions();
       return;
     }
@@ -1410,6 +1578,10 @@ const app = {
         this.showToast('✅ Recarga confirmada! Saldo atualizado na carteira');
         document.getElementById('rechargeAmount').value = '';
         await this.loadWalletBalance();
+<<<<<<< HEAD
+=======
+        await this.loadHeaderBalance();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
         await this.loadWalletTransactions();
       } else {
         this.showToast(result.message || 'Erro ao confirmar recarga', 'error');
@@ -1488,10 +1660,60 @@ const app = {
 
     await this.loadWalletBalance();
     await this.loadWalletTransactions();
+<<<<<<< HEAD
+=======
+    await this.loadPaymentHistory();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     await this.loadPixKeys();
     this.setupWalletEventListeners();
   },
 
+<<<<<<< HEAD
+=======
+  async loadOrdersPage() {
+    if (!this.state.user) {
+      this.showToast('Faça login para ver seus pedidos', 'error');
+      this.openModal('loginModal');
+      return;
+    }
+
+    const ordersEmpty = document.getElementById('ordersEmpty');
+    const ordersList = document.getElementById('ordersList');
+
+    try {
+      const result = await API.getOrders(this.state.user.id);
+
+      if (!result.success || !Array.isArray(result.data) || result.data.length === 0) {
+        if (ordersEmpty) ordersEmpty.style.display = 'flex';
+        if (ordersList) ordersList.style.display = 'none';
+        return;
+      }
+
+      if (ordersEmpty) ordersEmpty.style.display = 'none';
+      if (ordersList) {
+        ordersList.style.display = 'block';
+        ordersList.innerHTML = result.data.map(order => `
+          <div class="order-card">
+            <div class="order-card__header">
+              <span class="order-card__status">${order.status || 'pendente'}</span>
+              <span class="order-card__date">${new Date(order.created_at).toLocaleDateString('pt-BR')}</span>
+            </div>
+            <div class="order-card__body">
+              <div><strong>Produtos:</strong> ${order.product_name}</div>
+              <div><strong>Valor:</strong> R$ ${parseFloat(order.total_amount || order.total || 0).toFixed(2)}</div>
+              <div><strong>ID Pagamento:</strong> ${order.payment_id || order.paymentId || 'N/A'}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    } catch (err) {
+      console.error('Erro ao carregar pedidos:', err);
+      if (ordersEmpty) ordersEmpty.style.display = 'flex';
+      if (ordersList) ordersList.style.display = 'none';
+    }
+  },
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   // ========== NOVAS FUNÇÕES DA CARTEIRA ========== 
   toggleBalanceVisibility() {
     const amountEl = document.getElementById('walletBalanceAmount');
@@ -1542,6 +1764,23 @@ const app = {
     }
   },
 
+<<<<<<< HEAD
+=======
+  async loadHeaderBalance() {
+    try {
+      const result = await API.walletBalance(this.state.user.id);
+      if (result.success) {
+        const headerBalanceText = document.getElementById('headerBalanceText');
+        if (headerBalanceText) {
+          headerBalanceText.textContent = `Saldo: R$ ${parseFloat(result.saldo).toFixed(2)}`;
+        }
+      }
+    } catch (err) {
+      console.error('Erro ao carregar saldo do header:', err);
+    }
+  },
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   async startRecharge() {
     if (!this.state.user) {
       this.showToast('Faça login para recarregar sua carteira', 'error');
@@ -1570,10 +1809,13 @@ const app = {
     }
   },
 
+<<<<<<< HEAD
   setRechargeAmount(amount) {
     document.getElementById('rechargeAmount').value = amount.toString();
   },
 
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   async savePixKey() {
     if (!this.state.user) {
       this.showToast('Faça login', 'error');
@@ -1716,6 +1958,10 @@ const app = {
       document.getElementById('withdrawAmount').value = '';
       document.getElementById('withdrawPassword').value = '';
       await this.loadWalletBalance();
+<<<<<<< HEAD
+=======
+      await this.loadHeaderBalance();
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
       await this.loadWalletTransactions();
     } catch (err) {
       console.error('Erro ao solicitar saque:', err);
@@ -1749,6 +1995,41 @@ const app = {
     }
   },
 
+<<<<<<< HEAD
+=======
+  async loadPaymentHistory() {
+    try {
+      const result = await API.getPaymentHistory(this.state.user.id);
+      const list = document.getElementById('paymentHistoryList');
+      if (!list) return;
+
+      if (!result.success) {
+        console.error('Erro ao carregar histórico de pagamentos:', result.message);
+        list.innerHTML = `
+          <div class="history__empty">
+            <i class="fas fa-exclamation-circle"></i>
+            <p>Não foi possível carregar o histórico de pagamentos</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (result.data && result.data.length > 0) {
+        list.innerHTML = result.data.map(tx => this.createPaymentHistoryItem(tx)).join('');
+      } else {
+        list.innerHTML = `
+          <div class="history__empty">
+            <i class="fas fa-hourglass-end"></i>
+            <p>Nenhum pagamento PIX encontrado</p>
+          </div>
+        `;
+      }
+    } catch (err) {
+      console.error('Erro ao carregar histórico de pagamentos:', err);
+    }
+  },
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   createTransactionItem(tx) {
     const tipos = {
       'recarga': { icon: 'fa-plus-circle', label: 'Recarga de Saldo', class: 'recarga', sinal: '+' },
@@ -1791,6 +2072,48 @@ const app = {
     `;
   },
 
+<<<<<<< HEAD
+=======
+  createPaymentHistoryItem(tx) {
+    const statusLabels = {
+      'pending': 'Pendente',
+      'approved': 'Aprovado',
+      'canceled': 'Cancelado'
+    };
+
+    const statusColors = {
+      'approved': 'success',
+      'pending': 'warning',
+      'canceled': 'danger'
+    };
+
+    const statusClass = statusColors[tx.status] || 'secondary';
+    const valor = parseFloat(tx.valor).toFixed(2);
+    const data = new Date(tx.data).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    return `
+      <div class="transaction-item">
+        <div class="transaction__info">
+          <div class="transaction__description">
+            <i class="fas fa-qrcode" style="color: var(--${statusClass === 'success' ? 'success' : statusClass === 'danger' ? 'danger' : 'warning'})"></i>
+            Pagamento PIX
+          </div>
+          <div class="transaction__date">${data}</div>
+          <div class="transaction__status status-${statusClass}">${statusLabels[tx.status] || tx.status}</div>
+        </div>
+        <div class="transaction__amount positive">
+          + R$ ${valor}
+        </div>
+      </div>
+    `;
+  },
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
   setupWalletEventListeners() {
     document.querySelectorAll('.wallet__tab-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -1934,6 +2257,18 @@ const app = {
       });
     });
 
+<<<<<<< HEAD
+=======
+    // Busca de produtos
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        this.state.searchTerm = e.target.value.toLowerCase();
+        this.renderProducts();
+      });
+    }
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     // Checkout
     const checkoutBtn = document.getElementById('checkoutBtn');
     if (checkoutBtn) {

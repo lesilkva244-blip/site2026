@@ -7,7 +7,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#2563eb">
     
+<<<<<<< HEAD
     <title>ALEC UNLOCK - Loja de Produtos Digitais</title>
+=======
+    <title>Loja de Produtos Digitais</title>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
@@ -18,8 +22,17 @@
         <div class="header__top-bar">
             <div class="header__container-top">
                 <span>Bem-vindo! 👋 Frete grátis para pedidos acima de R$100</span>
+<<<<<<< HEAD
                 <div class="header__top-actions">
                     <a href="#">Central de Ajuda</a>
+=======
+                <div class="header__balance" id="headerBalance" style="display: none;">
+                    <i class="fas fa-wallet"></i>
+                    <span id="headerBalanceText">Saldo: R$ 0,00</span>
+                </div>
+                <div class="header__top-actions">
+                    <a href="#" onclick="app.openModal('helpModal'); return false;">Central de Ajuda</a>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                     <span>|</span>
                     <button id="userBtn" aria-label="Perfil">
                         <i class="fas fa-user"></i> Minha Conta
@@ -31,8 +44,13 @@
         <div class="header__main">
             <div class="header__container">
                 <div class="header__brand">
+<<<<<<< HEAD
                     <img src="assets/logo.png" alt="ALEC UNLOCK" class="header__logo-img">
                     <span class="header__logo">ALEC UNLOCK</span>
+=======
+                    <img src="assets/logo.png" alt="Logo" class="header__logo-img">
+                    <span class="header__logo"></span>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                 </div>
 
                 <div class="header__search">
@@ -75,11 +93,17 @@
     <!-- ========== MAIN CONTENT ========== -->
     <main class="main">
         <!-- HOME PAGE -->
+<<<<<<< HEAD
         <section class="page" id="homePage" data-page="home">
             <div class="hero" id="heroBanner">
                 <div class="hero__content">
                     <h1 class="hero__title">ALEC UNLOCK</h1>
                     <p class="hero__subtitle">Produtos digitais com qualidade e segurança</p>
+=======
+        <section class="page active" id="homePage" data-page="home">
+            <div class="hero" id="heroBanner">
+                <div class="hero__content">
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                 </div>
                 <div class="hero__overlay"></div>
             </div>
@@ -91,10 +115,13 @@
                     <!-- Será preenchido por JS -->
                 </div>
                 <div class="featured__cta">
+<<<<<<< HEAD
                     <button class="btn btn--primary" onclick="app.goToPage('products')">
                         Ver Todos os Produtos
                         <i class="fas fa-arrow-right"></i>
                     </button>
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                 </div>
             </section>
         </section>
@@ -202,6 +229,22 @@
             </div>
         </section>
 
+<<<<<<< HEAD
+=======
+        <!-- ORDERS PAGE -->
+        <section class="page" id="ordersPage" data-page="orders">
+            <div class="orders">
+                <h2 class="section__title">Meus Pedidos</h2>
+                <div class="orders__empty" id="ordersEmpty">
+                    <i class="fas fa-box-open"></i>
+                    <p>Você ainda não tem pedidos.</p>
+                    <button class="btn btn--primary" onclick="app.goToPage('products')">Ver Produtos</button>
+                </div>
+                <div class="orders__list" id="ordersList" style="display: none;"></div>
+            </div>
+        </section>
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
         <!-- WALLET PAGE -->
         <section class="page" id="walletPage" data-page="wallet">
             <div class="wallet">
@@ -209,9 +252,14 @@
                 <div class="wallet__header">
                     <div class="wallet__title-section">
                         <h1 class="wallet__main-title">
+<<<<<<< HEAD
                             <i class="fas fa-wallet"></i> Minha Carteira Digital
                         </h1>
                         <p class="wallet__subtitle">Gerencie seu saldo, faça recargas e acompanhe suas transações</p>
+=======
+                            <i class="fas fa-wallet"></i> Carteira
+                        </h1>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                     </div>
                 </div>
 
@@ -239,6 +287,7 @@
                         <i class="fas fa-arrow-right quick-action__arrow"></i>
                     </div>
 
+<<<<<<< HEAD
                     <div class="quick-action-card" onclick="app.scrollToWalletTab('pix-keys')">
                         <div class="quick-action__icon">
                             <i class="fas fa-key"></i>
@@ -250,6 +299,8 @@
                         <i class="fas fa-arrow-right quick-action__arrow"></i>
                     </div>
 
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                     <div class="quick-action-card" onclick="app.scrollToWalletTab('history')">
                         <div class="quick-action__icon">
                             <i class="fas fa-history"></i>
@@ -262,6 +313,7 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
                 <!-- Saldo Principal -->
                 <div class="wallet__balance-main">
                     <div class="balance-main__card">
@@ -306,6 +358,13 @@
                     <div class="wallet__tab-panel">
                         <div class="tab-panel__header">
                             <h2>Recarregar Carteira</h2>
+=======
+                <!-- TAB: DEPÓSITO -->
+                <div class="wallet__tab-content" data-tab-content="recharge">
+                    <div class="wallet__tab-panel">
+                        <div class="tab-panel__header">
+                            <h2>Depósito na Carteira</h2>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                             <p>Adicione saldo instantaneamente via PIX</p>
                         </div>
 
@@ -417,6 +476,7 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
                 <!-- TAB: CHAVES PIX -->
                 <div class="wallet__tab-content" data-tab-content="pix-keys">
                     <div class="wallet__tab-panel">
@@ -456,6 +516,8 @@
                     </div>
                 </div>
 
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                 <!-- TAB: HISTÓRICO -->
                 <div class="wallet__tab-content" data-tab-content="history">
                     <div class="wallet__tab-panel">
@@ -477,8 +539,23 @@
                             </select>
                         </div>
 
+<<<<<<< HEAD
                         <div class="history__list" id="walletHistoryList">
                             <!-- Será preenchido por JS -->
+=======
+                        <div class="history__section">
+                            <h3>Transações da Carteira</h3>
+                            <div class="history__list" id="walletHistoryList">
+                                <!-- Será preenchido por JS -->
+                            </div>
+                        </div>
+
+                        <div class="history__section">
+                            <h3>Histórico de Pagamentos PIX</h3>
+                            <div class="history__list" id="paymentHistoryList">
+                                <!-- Será preenchido por JS -->
+                            </div>
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
                         </div>
                     </div>
                 </div>
@@ -1106,6 +1183,64 @@
         </div>
     </div>
 
+<<<<<<< HEAD
+=======
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal__overlay" onclick="app.closeModal('helpModal')"></div>
+        <div class="modal__content modal__content--help">
+            <button class="modal__close" onclick="app.closeModal('helpModal')">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="help__header">
+                <i class="fas fa-headset"></i>
+                <h2>Central de Ajuda</h2>
+                <p>Entre em contato conosco</p>
+            </div>
+
+            <div class="help__contacts">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-content">
+                        <h3>Telefone</h3>
+                        <a href="tel:11937785363" class="contact-link">(11) 93778-5363</a>
+                        <p class="contact-note">Seg-Sex: 9h às 18h</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-content">
+                        <h3>Email</h3>
+                        <a href="mailto:alexandremoder0707@gmail.com" class="contact-link">alexandremoder0707@gmail.com</a>
+                        <p class="contact-note">Respondemos em até 24h</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="contact-content">
+                        <h3>Telegram</h3>
+                        <a href="https://t.me/suporte_Alec_unlock" target="_blank" class="contact-link">@suporte_Alec_unlock</a>
+                        <p class="contact-note">Resposta rápida</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="help__footer">
+                <p>Estamos aqui para ajudar! Escolha o meio de contato que preferir.</p>
+            </div>
+        </div>
+    </div>
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
     <!-- Toast (notificações) -->
     <div class="toast" id="toast">
         <p id="toastMessage"></p>
@@ -1179,6 +1314,7 @@
 
     <!-- Scripts -->
     <script src="app.js"></script>
+<<<<<<< HEAD
     <footer class="footer">
   <div class="footer-container">
 
@@ -1225,5 +1361,7 @@
 
 <!-- FONT AWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+=======
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 </body>
 </html>

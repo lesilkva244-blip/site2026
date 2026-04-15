@@ -175,5 +175,20 @@ CREATE TABLE IF NOT EXISTS pix_recharges (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+<<<<<<< HEAD
+=======
+-- Tabela de pagamentos PIX/Mercado Pago
+CREATE TABLE IF NOT EXISTS pagamentos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  payment_id VARCHAR(255) NOT NULL UNIQUE,
+  usuario_id VARCHAR(255) NULL,
+  valor DECIMAL(10,2) NOT NULL,
+  status ENUM('pending', 'approved', 'canceled') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  expires_at TIMESTAMP NULL
+);
+
+>>>>>>> 0078e3b6c5c44d907296ec3f11f0f235537ea8ac
 -- Se 
 -- node migrate.js (já executado - colunas adicionadas com sucesso)você já tiver a tabela users criada no banco, execute o script migrate.js para adicionar as colunas:
